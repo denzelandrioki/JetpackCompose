@@ -4,44 +4,31 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import ru.techlabhub.jetpackcompose.ui.theme.JetpackComposeTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Контент может заходить под системные панели; отступы задаются внутри Scaffold у экранов.
         enableEdgeToEdge()
         setContent {
             JetpackComposeTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                // Демонстрационный контакт — тот же сценарий, что и в превью без фото.
+                ContactDetails(contact = demoContactForMainActivity())
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
+/** Тестовые данные для запуска приложения на устройстве / эмуляторе. */
+private fun demoContactForMainActivity(): Contact =
+    Contact(
+        name = "Евгений",
+        surname = "Андреевич",
+        familyName = "Лукашин",
+        imageRes = null,
+        isFavorite = true,
+        phone = "+7 495 495 95 95",
+        address = "г. Москва, 3-я улица Строителей, д. 25, кв. 12",
+        email = "ELukashin@practicum.ru",
     )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    JetpackComposeTheme {
-        Greeting("Android")
-    }
-}

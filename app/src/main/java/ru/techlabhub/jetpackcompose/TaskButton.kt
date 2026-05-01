@@ -19,6 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.techlabhub.jetpackcompose.ui.theme.JetpackComposeTheme
 
+/** Пример кнопки Material 3: скругление, обводка, тень 4 dp, светлый фон и чёрный текст. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview(name = "portrait", showSystemUi = true)
 @Composable
@@ -34,6 +35,7 @@ fun ButtonPreview() {
         ) { innerPadding ->
             Button(
                 onClick = { Log.d("ButtonPreview", "Кнопка нажата") },
+                // Учитываем системные отступы Scaffold и растягиваем кнопку по ширине контента.
                 modifier = Modifier
                     .padding(innerPadding)
                     .fillMaxWidth()

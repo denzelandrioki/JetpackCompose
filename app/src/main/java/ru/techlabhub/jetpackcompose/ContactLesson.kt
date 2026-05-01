@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -20,15 +21,19 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.techlabhub.jetpackcompose.ui.theme.JetpackComposeTheme
 
+/** Модель контакта для уроков и экрана детализации (фото и email опциональны). */
 data class Contact(
     val name: String,
     val surname: String? = null,
     val familyName: String,
+    val imageRes: Int? = null,
     val isFavorite: Boolean = false,
     val phone: String,
     val address: String,
+    val email: String? = null,
 )
 
+/** Карточка в списке: текстовый столбец и при необходимости звезда справа по центру по вертикали. */
 @Composable
 fun ContactColumn(contact: Contact) {
     Row(
@@ -42,11 +47,21 @@ fun ContactColumn(contact: Contact) {
             modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("Имя: ${contact.name}")
-            Text("Отчество: ${contact.surname.orEmpty()}")
-            Text("Фамилия: ${contact.familyName}")
-            Text("Мобильный телефон: ${contact.phone}")
-            Text("Адрес: ${contact.address}")
+            val nameLine = remember(contact.name) { "Имя: ${contact.name}" }
+            val surnameLine = remember(contact.surname) {
+                "Отчество: ${contact.surname.orEmpty()}"
+            }
+            val familyLine =
+                remember(contact.familyName) { "Фамилия: ${contact.familyName}" }
+            val phoneLine = remember(contact.phone) {
+                "Мобильный телефон: ${contact.phone}"
+            }
+            val addressLine = remember(contact.address) { "Адрес: ${contact.address}" }
+            Text(text = nameLine)
+            Text(text = surnameLine)
+            Text(text = familyLine)
+            Text(text = phoneLine)
+            Text(text = addressLine)
         }
         if (contact.isFavorite) {
             Image(
@@ -60,6 +75,7 @@ fun ContactColumn(contact: Contact) {
     }
 }
 
+/** Экран контакта с долями высоты: верхняя четверть — ФИО на сером фоне, низ — телефон и адрес. */
 @Composable
 fun ContactDetailColumn(contact: Contact) {
     Column(
@@ -74,13 +90,16 @@ fun ContactDetailColumn(contact: Contact) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
+            val fullNameLine = remember(contact.name, contact.surname) {
+                "${contact.name} ${contact.surname.orEmpty()}".trim()
+            }
             Text(
+                text = fullNameLine,
                 style = MaterialTheme.typography.headlineSmall,
-                text = "${contact.name} ${contact.surname.orEmpty()}".trim(),
             )
             Text(
-                style = MaterialTheme.typography.headlineMedium,
                 text = contact.familyName,
+                style = MaterialTheme.typography.headlineMedium,
             )
         }
         Column(
@@ -88,12 +107,19 @@ fun ContactDetailColumn(contact: Contact) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text("Мобильный телефон: ${contact.phone}")
-            Text("Адрес: ${contact.address}")
+            val phoneLine = remember(contact.phone) {
+                "Мобильный телефон: ${contact.phone}"
+            }
+            val addressLine = remember(contact.address) {
+                "Адрес: ${contact.address}"
+            }
+            Text(text = phoneLine)
+            Text(text = addressLine)
         }
     }
 }
 
+/** Простой вертикальный список без LazyColumn (для небольшого числа элементов). */
 @Composable
 fun Contacts(items: List<Contact>) {
     Column {
@@ -136,11 +162,12 @@ fun ListPreview() {
                 sampleContact,
                 Contact(
                     name = "Василий",
-                    surname = "Егорович",
+                    surname = null,
                     familyName = "Кузякин",
                     phone = " --- ",
                     address = "Ивановская область, дер. Крутово, д. 4",
-                    isFavorite = true,
+                    isFavorite = false,
+                    imageRes = R.drawable.contact_profile_sample,
                 ),
                 Contact(
                     name = "Людмила",

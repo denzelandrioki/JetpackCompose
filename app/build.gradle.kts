@@ -4,12 +4,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Windows: Gradle cannot delete a locked app/build/.../R.jar — compile outside the module tree.
-// After changing this: Gradle Sync + Build → Make Project so Compose Preview picks up classes.
-layout.buildDirectory.set(
-    layout.projectDirectory.dir("../../JetpackCompose-build/${project.name}"),
-)
-
 android {
     namespace = "ru.techlabhub.jetpackcompose"
     compileSdk = 36

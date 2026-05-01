@@ -22,12 +22,14 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.unit.dp
 import ru.techlabhub.jetpackcompose.ui.theme.JetpackComposeTheme
 
+/** Круг с инициалами: круг на всю доступную высоту в родителе, текст по центру. */
 @Composable
 fun RoundInitials(initials: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier,
         contentAlignment = Alignment.Center,
     ) {
+        // ViewInterop: ImageView вместо Compose Image (урок View ↔ Compose).
         AndroidView(
             factory = { context ->
                 ImageView(context).apply {
@@ -53,6 +55,7 @@ fun RoundInitials(initials: String, modifier: Modifier = Modifier) {
     }
 }
 
+/** Серый контейнер на всю ширину (100 dp): внутри — отступы 16 dp и блок с инициалами. */
 @Composable
 fun BoxTask() {
     Box(
@@ -70,7 +73,7 @@ fun BoxTask() {
     }
 }
 
-// В превью нельзя вызывать WindowInsets.statusBars.getTop — падает рендер; на устройстве — systemBarsPadding.
+// Превью со status bar: фиксированный отступ; на устройстве — учёт системных панелей.
 @Composable
 private fun Modifier.task1PreviewSafeArea(): Modifier =
     if (LocalInspectionMode.current) {
