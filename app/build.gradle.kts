@@ -4,11 +4,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Windows: avoid stale lock on app/build/.../R.jar — emit module build under JetpackCompose-build/.
-layout.buildDirectory.set(
-    layout.projectDirectory.dir("../../JetpackCompose-build/${project.name}"),
-)
-
 android {
     namespace = "ru.techlabhub.jetpackcompose"
     compileSdk = 36
