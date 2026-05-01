@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,11 +48,21 @@ fun ContactColumn(contact: Contact) {
             modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("Имя: ${contact.name}")
-            Text("Отчество: ${contact.surname.orEmpty()}")
-            Text("Фамилия: ${contact.familyName}")
-            Text("Мобильный телефон: ${contact.phone}")
-            Text("Адрес: ${contact.address}")
+            val nameLine = remember(contact.name) { "Имя: ${contact.name}" }
+            val surnameLine = remember(contact.surname) {
+                "Отчество: ${contact.surname.orEmpty()}"
+            }
+            val familyLine =
+                remember(contact.familyName) { "Фамилия: ${contact.familyName}" }
+            val phoneLine = remember(contact.phone) {
+                "Мобильный телефон: ${contact.phone}"
+            }
+            val addressLine = remember(contact.address) { "Адрес: ${contact.address}" }
+            Text(nameLine)
+            Text(surnameLine)
+            Text(familyLine)
+            Text(phoneLine)
+            Text(addressLine)
         }
         if (contact.isFavorite) {
             Image(
@@ -81,9 +92,12 @@ fun ContactDetailColumn(contact: Contact) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
+            val fullNameLine = remember(contact.name, contact.surname) {
+                "${contact.name} ${contact.surname.orEmpty()}".trim()
+            }
             Text(
                 style = MaterialTheme.typography.headlineSmall,
-                text = "${contact.name} ${contact.surname.orEmpty()}".trim(),
+                text = fullNameLine,
             )
             Text(
                 style = MaterialTheme.typography.headlineMedium,
@@ -95,8 +109,14 @@ fun ContactDetailColumn(contact: Contact) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text("Мобильный телефон: ${contact.phone}")
-            Text("Адрес: ${contact.address}")
+            val phoneLine = remember(contact.phone) {
+                "Мобильный телефон: ${contact.phone}"
+            }
+            val addressLine = remember(contact.address) {
+                "Адрес: ${contact.address}"
+            }
+            Text(phoneLine)
+            Text(addressLine)
         }
     }
 }
