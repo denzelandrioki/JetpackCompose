@@ -1,6 +1,8 @@
 package ru.techlabhub.jetpackcompose
 
-import androidx.compose.foundation.Image
+import android.graphics.Color as AndroidColor
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -10,15 +12,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.unit.dp
 import ru.techlabhub.jetpackcompose.ui.theme.JetpackComposeTheme
 
@@ -29,16 +29,29 @@ fun RoundInitials(initials: String, modifier: Modifier = Modifier) {
         modifier = modifier,
         contentAlignment = Alignment.Center,
     ) {
-        // Высота = родитель после отступов; aspectRatio(1) сохраняет форму круга.
-        Image(
+        // ViewInterop: ImageView вместо Compose Image (урок View ↔ Compose).
+        AndroidView(
+            factory = { context ->
+                ImageView(context).apply {
+                    scaleType = ImageView.ScaleType.FIT_XY
+                    setImageResource(R.drawable.circle)
+                }
+            },
             modifier = Modifier
                 .fillMaxHeight()
                 .aspectRatio(1f),
-            painter = painterResource(id = R.drawable.circle),
-            contentDescription = null,
-            contentScale = ContentScale.FillBounds,
         )
-        Text(text = initials)
+        AndroidView(
+            factory = { context ->
+                TextView(context).apply {
+                    setTextColor(AndroidColor.BLACK)
+                }
+            },
+            modifier = Modifier.align(Alignment.Center),
+            update = { view ->
+                view.text = initials
+            },
+        )
     }
 }
 
@@ -68,6 +81,14 @@ private fun Modifier.task1PreviewSafeArea(): Modifier =
     } else {
         this.systemBarsPadding()
     }
+
+@Preview(name = "RoundInitials", showSystemUi = true)
+@Composable
+fun RoundInitialsPreview() {
+    JetpackComposeTheme {
+        RoundInitials(initials = "АБ")
+    }
+}
 
 @Preview(name = "portrait", showSystemUi = true)
 @Composable

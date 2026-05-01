@@ -43,7 +43,6 @@ fun ContactColumn(contact: Contact) {
             .background(Color.LightGray)
             .padding(8.dp),
     ) {
-        // weight(1) отдаёт тексту всё место слева от звезды.
         Column(
             modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -58,11 +57,11 @@ fun ContactColumn(contact: Contact) {
                 "Мобильный телефон: ${contact.phone}"
             }
             val addressLine = remember(contact.address) { "Адрес: ${contact.address}" }
-            Text(nameLine)
-            Text(surnameLine)
-            Text(familyLine)
-            Text(phoneLine)
-            Text(addressLine)
+            Text(text = nameLine)
+            Text(text = surnameLine)
+            Text(text = familyLine)
+            Text(text = phoneLine)
+            Text(text = addressLine)
         }
         if (contact.isFavorite) {
             Image(
@@ -83,7 +82,6 @@ fun ContactDetailColumn(contact: Contact) {
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // weight задаёт долю высоты родительского Column (нужен родитель с ограниченной высотой).
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -96,12 +94,12 @@ fun ContactDetailColumn(contact: Contact) {
                 "${contact.name} ${contact.surname.orEmpty()}".trim()
             }
             Text(
-                style = MaterialTheme.typography.headlineSmall,
                 text = fullNameLine,
+                style = MaterialTheme.typography.headlineSmall,
             )
             Text(
-                style = MaterialTheme.typography.headlineMedium,
                 text = contact.familyName,
+                style = MaterialTheme.typography.headlineMedium,
             )
         }
         Column(
@@ -115,8 +113,8 @@ fun ContactDetailColumn(contact: Contact) {
             val addressLine = remember(contact.address) {
                 "Адрес: ${contact.address}"
             }
-            Text(phoneLine)
-            Text(addressLine)
+            Text(text = phoneLine)
+            Text(text = addressLine)
         }
     }
 }
